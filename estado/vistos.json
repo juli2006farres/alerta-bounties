@@ -4,56 +4,24 @@
       "fecha": 1795617145283,
       "avisado": false
     },
-    "https://github.com/getdozer/dozer/issues/1659": {
-      "fecha": 1794772305107,
-      "avisado": false
-    },
     "https://github.com/CapSoftware/Cap/issues/73": {
-      "fecha": 1795384061302,
-      "avisado": false
-    },
-    "https://github.com/caley-io/marketing/issues/1": {
-      "fecha": 1794772305559,
-      "avisado": false
-    },
-    "https://github.com/prisma/orm/issues/8230": {
-      "fecha": 1794772305777,
-      "avisado": false
-    },
-    "https://github.com/onyx-dot-app/onyx/issues/2281": {
-      "fecha": 1794772306085,
-      "avisado": false
-    },
-    "https://github.com/outerbase/starbasedb/issues/59": {
-      "fecha": 1794772306359,
-      "avisado": false
-    },
-    "https://github.com/arakoodev/EdgeChains/issues/279": {
-      "fecha": 1794772306664,
-      "avisado": false
-    },
-    "https://github.com/highlight/highlight/issues/8032": {
-      "fecha": 1794772306993,
+      "fecha": 1796001943818,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/91": {
-      "fecha": 1795384061747,
+      "fecha": 1796001944593,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/97": {
-      "fecha": 1795384061969,
+      "fecha": 1796001944991,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/45": {
-      "fecha": 1795384062136,
+      "fecha": 1796001945232,
       "avisado": false
     },
     "https://github.com/TheSolaAI/sola-application/issues/157": {
       "fecha": 1795384062331,
-      "avisado": false
-    },
-    "https://github.com/arakoodev/EdgeChains/issues/286": {
-      "fecha": 1794772308221,
       "avisado": false
     },
     "https://github.com/javelin-anticheat/py-workedtask/issues/2": {
@@ -61,135 +29,47 @@
       "avisado": true
     },
     "https://github.com/buildship-ai/rowy/issues/533": {
-      "fecha": 1795384062518,
+      "fecha": 1796001945459,
       "avisado": false
     },
     "https://github.com/buildship-ai/rowy/issues/1531": {
-      "fecha": 1795384062737,
-      "avisado": false
-    },
-    "https://github.com/arakoodev/EdgeChains/issues/290": {
-      "fecha": 1794772309542,
-      "avisado": false
-    },
-    "https://github.com/outerbase/starbasedb/issues/72": {
-      "fecha": 1794772309805,
-      "avisado": false
-    },
-    "https://github.com/arakoodev/EdgeChains/issues/273": {
-      "fecha": 1794772310100,
-      "avisado": false
-    },
-    "https://github.com/highlight/highlight/issues/8614": {
-      "fecha": 1794772310448,
+      "fecha": 1796001944034,
       "avisado": false
     },
     "https://github.com/AI-Northstar-Tech/vector-io/issues/74": {
-      "fecha": 1795384062957,
+      "fecha": 1796001945666,
       "avisado": false
     },
     "https://github.com/getdozer/dozer/issues/1690": {
       "fecha": 1794772311058,
       "avisado": true
     },
-    "https://github.com/javelin-anticheat/py-workedtask/issues/4": {
-      "fecha": 1794772311286,
-      "avisado": false
-    },
-    "https://github.com/SecureBananaLabs/bug-bounty/issues/743": {
-      "fecha": 1794772311591,
-      "avisado": false
-    },
-    "https://github.com/speakers-in-tech/conference-data/issues/10": {
-      "fecha": 1794772311823,
-      "avisado": false
-    },
     "https://github.com/golang-cafe/job-board/issues/108": {
-      "fecha": 1795384061514,
-      "avisado": false
-    },
-    "https://github.com/flydelabs/flyde/issues/112": {
-      "fecha": 1794772312286,
-      "avisado": false
-    },
-    "https://github.com/Permify/permify-cli/issues/2": {
-      "fecha": 1794772312555,
+      "fecha": 1796001944771,
       "avisado": false
     },
     "https://github.com/SigNoz/signoz/issues/99": {
-      "fecha": 1795384063160,
-      "avisado": false
-    },
-    "https://github.com/PG-AGI/toingg-jarvis/issues/13": {
-      "fecha": 1794772313018,
-      "avisado": false
-    },
-    "https://github.com/zio/zio/issues/9093": {
-      "fecha": 1794772313226,
-      "avisado": false
-    },
-    "https://github.com/zio/zio-schema/issues/511": {
-      "fecha": 1794772313476,
-      "avisado": false
-    },
-    "https://github.com/zio/zio-schema/issues/712": {
-      "fecha": 1794772313667,
+      "fecha": 1796001945876,
       "avisado": false
     },
     "https://github.com/zio/zio/issues/9339": {
-      "fecha": 1795384063377,
+      "fecha": 1796001944290,
       "avisado": false
     },
     "https://github.com/zio/zio/issues/8686": {
-      "fecha": 1795384063592,
-      "avisado": false
-    },
-    "https://github.com/zio/zio/issues/8861": {
-      "fecha": 1794772314331,
-      "avisado": false
-    },
-    "https://github.com/speakers-in-tech/conference-data/issues/11": {
-      "fecha": 1794772314694,
-      "avisado": false
-    },
-    "https://github.com/speakers-in-tech/conference-data/issues/4": {
-      "fecha": 1794772314939,
-      "avisado": false
-    },
-    "https://github.com/lablab-ai/community-content/issues/462": {
-      "fecha": 1794772315157,
+      "fecha": 1796001946086,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/74": {
-      "fecha": 1795384063791,
+      "fecha": 1796001946337,
       "avisado": false
     },
     "https://github.com/mohan-bee/curve/issues/10": {
-      "fecha": 1795384064039,
-      "avisado": false
-    },
-    "https://github.com/tryabby/abby/issues/68": {
-      "fecha": 1794772315829,
-      "avisado": false
-    },
-    "https://github.com/tscircuit/pcb-viewer/issues/163": {
-      "fecha": 1794772316127,
-      "avisado": false
-    },
-    "https://github.com/coollabsio/coolify/issues/7596": {
-      "fecha": 1794772316332,
+      "fecha": 1796001946566,
       "avisado": false
     },
     "https://github.com/coollabsio/coolify/issues/8266": {
-      "fecha": 1795384064262,
-      "avisado": false
-    },
-    "https://github.com/highlight/highlight/issues/8635": {
-      "fecha": 1794772316877,
-      "avisado": false
-    },
-    "https://github.com/tailcallhq/rust-grpc/issues/44": {
-      "fecha": 1794772317117,
+      "fecha": 1796001946801,
       "avisado": false
     },
     "https://github.com/zio/zio/issues/9211": {
@@ -197,51 +77,23 @@
       "avisado": true
     },
     "https://github.com/zio/izumi-reflect/issues/379": {
-      "fecha": 1795384064478,
+      "fecha": 1796001946987,
       "avisado": false
     },
     "https://github.com/getdozer/dozer/issues/1653": {
       "fecha": 1794772318303,
       "avisado": true
     },
-    "https://github.com/zio/izumi-reflect/issues/350": {
-      "fecha": 1794772318580,
-      "avisado": false
-    },
-    "https://github.com/zio/zio-schema/issues/480": {
-      "fecha": 1794772318806,
-      "avisado": false
-    },
-    "https://github.com/SecureBananaLabs/bug-bounty/issues/76": {
-      "fecha": 1794772319090,
-      "avisado": false
-    },
-    "https://github.com/SecureBananaLabs/bug-bounty/issues/80": {
-      "fecha": 1794772319407,
-      "avisado": false
-    },
     "https://github.com/go-gitea/gitea/issues/4898": {
       "fecha": 1794772319832,
       "avisado": true
     },
-    "https://github.com/SecureBananaLabs/bug-bounty/issues/1": {
-      "fecha": 1794772320164,
-      "avisado": false
-    },
     "https://github.com/coollabsio/coolify/issues/4972": {
-      "fecha": 1795384064729,
-      "avisado": false
-    },
-    "https://github.com/daytona/content/issues/13": {
-      "fecha": 1794772320623,
-      "avisado": false
-    },
-    "https://github.com/daytona/content/issues/36": {
-      "fecha": 1794772320872,
+      "fecha": 1796001947247,
       "avisado": false
     },
     "https://github.com/coollabsio/coolify/issues/2495": {
-      "fecha": 1795384064936,
+      "fecha": 1796001947437,
       "avisado": false
     },
     "https://github.com/ProKelly/mychart/issues/1": {
