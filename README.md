@@ -33,6 +33,7 @@ Las marcas de envío se guardan en `estado/vistos.json`, como la del recordatori
 - **No usa la API de Algora:** sus consultas públicas devuelven listas vacías, así que se leen en GitHub los issues donde ha comentado su bot.
 - **Revisa hasta 500 issues:** los actualizados más recientemente, en cinco páginas de resultados.
 - **No es exacto al minuto:** GitHub puede retrasar o, con mucha carga, saltarse alguna ejecución.
+- **Límite de consultas a GitHub:** si GitHub responde que hay demasiadas consultas (403 o 429) o falla un momento (5xx), el bot espera y lo reintenta hasta dos veces, con un máximo de 4 minutos de espera en total. Si aun así falla, esa ejecución acaba en error y GitHub te avisa por correo; la siguiente vuelve a intentarlo.
 - **El aviso no garantiza el cobro:** antes de empezar, comprueba que un mantenedor siga activo y que el repositorio acepte PR externos.
 
 ## Secretos

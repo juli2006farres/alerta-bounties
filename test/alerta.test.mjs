@@ -375,3 +375,44 @@ describe("convalidación del Real Decreto-ley 43/2026", () => {
     assert.match(crearAvisoConvalidacion({ ...r, tipo: "convalidacion" }), /^se ha convalidado el decreto$/m);
   });
 });
+
+import { esperaGithub, pedirGithub } from "../scripts/alerta.mjs";
+
+describe("reintentos cuando GitHub corta por exceso de consultas", () => {
+  const cabeceras = (datos) => ({ get: (k) => datos[k] ?? null });
+  const respuesta = (status, datos = {}, cuerpo = []) => ({ ok: status === 200, status, headers: cabeceras(datos), json: async () => cuerpo });
+
+  it("calcula la espera según la respuesta", () => {
+    assert.equal(esperaGithub(404, cabeceras({}), 0), null);
+    assert.equal(esperaGithub(403, cabeceras({ "retry-after": "30" }), 0), 30_000);
+    assert.equal(esperaGithub(403, cabeceras({ "retry-after": "3600" }), 0), null);
+    assert.equal(esperaGithub(403, cabeceras({ "x-ratelimit-remaining": "0", "x-ratelimit-reset": "1060" }), 0, 1_000_000), 61_000);
+    assert.equal(esperaGithub(403, cabeceras({ "x-ratelimit-remaining": "0", "x-ratelimit-reset": "5000" }), 0, 1_000_000), null);
+    assert.equal(esperaGithub(502, cabeceras({}), 0), 20_000);
+    assert.equal(esperaGithub(502, cabeceras({}), 1), 40_000);
+  });
+
+  it("reintenta un 403 pasajero y devuelve los datos", async () => {
+    const respuestas = [respuesta(403, { "retry-after": "5" }), respuesta(200, {}, ["ok"])];
+    const esperas = [];
+    const datos = await pedirGithub("https://api.github.com/x", "t", {
+      pedir: async () => respuestas.shift(), esperar: async (ms) => esperas.push(ms), presupuesto: { restante: 60_000 },
+    });
+    assert.deepEqual(datos, ["ok"]);
+    assert.deepEqual(esperas, [5_000]);
+  });
+
+  it("se rinde tras dos reintentos o si no queda tiempo", async () => {
+    const siempre403 = async () => respuesta(403);
+    await assert.rejects(pedirGithub("u", "t", { pedir: siempre403, esperar: async () => {}, presupuesto: { restante: 1e9 } }), /estado 403/);
+    let llamadas = 0;
+    await assert.rejects(pedirGithub("u", "t", { pedir: async () => { llamadas++; return respuesta(429); }, esperar: async () => {}, presupuesto: { restante: 1_000 } }), /estado 429/);
+    assert.equal(llamadas, 1);
+  });
+
+  it("no reintenta un 404", async () => {
+    let llamadas = 0;
+    await assert.rejects(pedirGithub("u", "t", { pedir: async () => { llamadas++; return respuesta(404); }, esperar: async () => {}, presupuesto: { restante: 1e9 } }), /estado 404/);
+    assert.equal(llamadas, 1);
+  });
+});

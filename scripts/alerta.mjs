@@ -408,16 +408,47 @@ export function limpiarEstado(estado, ahora = Date.now()) {
   return estado;
 }
 
-async function pedirGithub(url, token) {
+// GitHub responde 403 o 429 cuando se le hacen demasiadas consultas seguidas, y a veces 5xx por
+// fallos pasajeros. En esos casos se espera y se reintenta, sin pasar de un tiempo total para no
+// agotar los 10 minutos de la ejecución.
+const REINTENTOS_GITHUB = 2;
+const ESPERA_MAXIMA_GITHUB = 4 * 60_000;
+let esperaGithubRestante = ESPERA_MAXIMA_GITHUB;
+
+// Milisegundos que hay que esperar antes de reintentar, o null si no merece la pena.
+export function esperaGithub(estado, cabeceras, intento, ahora = Date.now()) {
+  if (![403, 429, 500, 502, 503, 504].includes(estado)) return null;
+  const reintentarEn = Number(cabeceras?.get("retry-after"));
+  if (reintentarEn > 0) return reintentarEn <= 90 ? reintentarEn * 1000 : null;
+  const reinicio = Number(cabeceras?.get("x-ratelimit-reset"));
+  if (cabeceras?.get("x-ratelimit-remaining") === "0" && reinicio > 0) {
+    const ms = reinicio * 1000 - ahora + 1000;
+    return ms <= 90_000 ? Math.max(ms, 1000) : null;
+  }
+  return 20_000 * 2 ** intento;
+}
+
+export async function pedirGithub(url, token, { pedir = fetch, esperar = (ms) => new Promise((ok) => setTimeout(ok, ms)), presupuesto } = {}) {
   const cabeceras = {
     Accept: "application/vnd.github+json",
     "User-Agent": "alerta-bounties",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   if (token) cabeceras.Authorization = `Bearer ${token}`;
-  const respuesta = await fetch(url, { headers: cabeceras, signal: AbortSignal.timeout(30_000) });
-  if (!respuesta.ok) throw new Error(`GitHub ha respondido con el estado ${respuesta.status}`);
-  return respuesta.json();
+  const tiempo = presupuesto ?? { get restante() { return esperaGithubRestante; }, set restante(v) { esperaGithubRestante = v; } };
+  for (let intento = 0; ; intento++) {
+    let respuesta;
+    try {
+      respuesta = await pedir(url, { headers: cabeceras, signal: AbortSignal.timeout(30_000) });
+    } catch {
+      respuesta = { ok: false, status: 503, headers: null };
+    }
+    if (respuesta.ok) return respuesta.json();
+    const espera = intento < REINTENTOS_GITHUB ? esperaGithub(respuesta.status, respuesta.headers, intento) : null;
+    if (espera === null || espera > tiempo.restante) throw new Error(`GitHub ha respondido con el estado ${respuesta.status}`);
+    tiempo.restante -= espera;
+    await esperar(espera);
+  }
 }
 
 async function enviarTelegram(texto, tokenBot, chatId) {
