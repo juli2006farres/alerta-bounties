@@ -5,19 +5,19 @@
       "avisado": false
     },
     "https://github.com/CapSoftware/Cap/issues/73": {
-      "fecha": 1796001943818,
+      "fecha": 1796632337907,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/91": {
-      "fecha": 1796001944593,
+      "fecha": 1796632338443,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/97": {
-      "fecha": 1796001944991,
+      "fecha": 1796632338175,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/45": {
-      "fecha": 1796001945232,
+      "fecha": 1796632339546,
       "avisado": false
     },
     "https://github.com/javelin-anticheat/py-workedtask/issues/2": {
@@ -25,15 +25,15 @@
       "avisado": true
     },
     "https://github.com/buildship-ai/rowy/issues/533": {
-      "fecha": 1796001945459,
+      "fecha": 1796632339803,
       "avisado": false
     },
     "https://github.com/buildship-ai/rowy/issues/1531": {
-      "fecha": 1796001944034,
+      "fecha": 1796632339054,
       "avisado": false
     },
     "https://github.com/AI-Northstar-Tech/vector-io/issues/74": {
-      "fecha": 1796001945666,
+      "fecha": 1796632340039,
       "avisado": false
     },
     "https://github.com/getdozer/dozer/issues/1690": {
@@ -41,27 +41,27 @@
       "avisado": true
     },
     "https://github.com/golang-cafe/job-board/issues/108": {
-      "fecha": 1796001944771,
+      "fecha": 1796632337284,
       "avisado": false
     },
     "https://github.com/SigNoz/signoz/issues/99": {
-      "fecha": 1796001945876,
+      "fecha": 1796632340311,
       "avisado": false
     },
     "https://github.com/zio/zio/issues/9339": {
-      "fecha": 1796001944290,
+      "fecha": 1796632339295,
       "avisado": false
     },
     "https://github.com/zio/zio/issues/8686": {
-      "fecha": 1796001946086,
+      "fecha": 1796632340584,
       "avisado": false
     },
     "https://github.com/golang-cafe/job-board/issues/74": {
-      "fecha": 1796001946337,
+      "fecha": 1796632337568,
       "avisado": false
     },
     "https://github.com/mohan-bee/curve/issues/10": {
-      "fecha": 1796001946566,
+      "fecha": 1796632340875,
       "avisado": false
     },
     "https://github.com/coollabsio/coolify/issues/8266": {
@@ -73,7 +73,7 @@
       "avisado": true
     },
     "https://github.com/zio/izumi-reflect/issues/379": {
-      "fecha": 1796001946987,
+      "fecha": 1796632341140,
       "avisado": false
     },
     "https://github.com/getdozer/dozer/issues/1653": {
@@ -85,11 +85,11 @@
       "avisado": true
     },
     "https://github.com/coollabsio/coolify/issues/4972": {
-      "fecha": 1796001947247,
+      "fecha": 1796632338734,
       "avisado": false
     },
     "https://github.com/coollabsio/coolify/issues/2495": {
-      "fecha": 1796001947437,
+      "fecha": 1796632341461,
       "avisado": false
     },
     "https://github.com/ProKelly/mychart/issues/1": {
@@ -242,6 +242,6 @@
     }
   },
   "mes": "2026-12",
-  "ultimoAvisoSearchConsole": 1796467437529,
+  "ultimoAvisoSearchConsole": 1796632342013,
   "decretoBoeAvisado": "BOE-A-2026-24701"
 }
