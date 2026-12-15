@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { avisoConvalidacionPendiente, buscarConvalidacion, crearAvisoConvalidacion, diasConvalidacion, encontrarConvalidacion, avisoDecretoPendiente, avisoDominioPendiente, crearAvisoDominio, avisoRevisionPendiente, buscarDecreto, crearAvisoDecreto, diasDecreto, encontrarDecreto, avisoSearchConsolePendiente, crearAvisoRevision, crearAvisoSearchConsole, crearMensaje, crearRecordatorio, evaluar, leerPaginas, limpiarEstado, prefiltrar, recordatorioPendiente } from "../scripts/alerta.mjs";
+import { avisoConvalidacionPendiente, buscarConvalidacion, crearAvisoConvalidacion, diasConvalidacion, encontrarConvalidacion, avisoDecretoPendiente, avisoDominioPendiente, crearAvisoDominio, avisoRevisionPendiente, buscarDecreto, crearAvisoDecreto, diasDecreto, encontrarDecreto, avisoSearchConsolePendiente, crearAvisoRevision, crearAvisoSearchConsole, crearMensaje, crearRecordatorio, evaluar, leerPaginas, limpiarEstado, prefiltrar, recordatorioPendiente, TAREAS, tareasPendientes, crearAvisoTarea } from "../scripts/alerta.mjs";
 
 const issue = (cambios) => ({
   html_url: "https://github.com/o/r/issues/1",
@@ -414,5 +414,50 @@ describe("reintentos cuando GitHub corta por exceso de consultas", () => {
     let llamadas = 0;
     await assert.rejects(pedirGithub("u", "t", { pedir: async () => { llamadas++; return respuesta(404); }, esperar: async () => {}, presupuesto: { restante: 1e9 } }), /estado 404/);
     assert.equal(llamadas, 1);
+  });
+});
+
+describe("tareas de la web con fecha", () => {
+  const hora = (anio, mes, d, h) => Date.UTC(anio, mes - 1, d, h);
+  const ids = (lista) => lista.map((t) => t.id);
+
+  it("nada antes del primer día ni de noche", () => {
+    assert.deepEqual(tareasPendientes(vacio(), hora(2026, 12, 16, 12)), []);
+    assert.deepEqual(tareasPendientes(vacio(), hora(2026, 12, 17, 6)), []);
+    assert.deepEqual(tareasPendientes(vacio(), hora(2026, 12, 17, 21)), []);
+  });
+
+  it("cada tarea sale a partir de su día, en horario de 8:00 a 22:00", () => {
+    assert.deepEqual(ids(tareasPendientes(vacio(), hora(2026, 12, 17, 7))), ["aviso-legal"]);
+    assert.deepEqual(ids(tareasPendientes(vacio(), hora(2026, 12, 18, 9))), ["aviso-legal", "indexacion-guias"]);
+    assert.deepEqual(ids(tareasPendientes(vacio(), hora(2027, 2, 2, 10))), ids(TAREAS));
+  });
+
+  it("una vez avisada no se repite, aunque GitHub se retrase", () => {
+    const estado = { vistos: {}, tareasAvisadas: ["aviso-legal", "indexacion-guias"] };
+    assert.deepEqual(tareasPendientes(estado, hora(2026, 12, 19, 12)), []);
+    assert.deepEqual(ids(tareasPendientes(estado, hora(2026, 12, 21, 8))), ["instagram"]);
+  });
+
+  it("los ids no se repiten y las fechas van en orden", () => {
+    assert.equal(new Set(ids(TAREAS)).size, TAREAS.length);
+    for (let i = 1; i < TAREAS.length; i++) assert.ok(TAREAS[i].desde > TAREAS[i - 1].desde);
+  });
+
+  it("cada mensaje acaba con la frase que hay que escribir a Claude", () => {
+    const frases = {
+      "aviso-legal": "vamos con el aviso legal",
+      "indexacion-guias": "ya he entrado en Search Console",
+      instagram: "vamos con Instagram",
+      "revision-diciembre": "revisa los números de la web",
+      "mejoras-web": "vamos con las mejoras de la web",
+      "guias-1t-2027": "actualiza las guías al primer trimestre",
+    };
+    assert.deepEqual(Object.keys(frases).sort(), ids(TAREAS).sort());
+    for (const tarea of TAREAS) {
+      const texto = crearAvisoTarea(tarea);
+      assert.ok(texto.includes(`\n\n${frases[tarea.id]}`), tarea.id);
+      assert.ok(texto.length < 4096, tarea.id);
+    }
   });
 });

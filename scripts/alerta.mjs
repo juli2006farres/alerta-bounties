@@ -193,6 +193,105 @@ export function crearAvisoRevision() {
   ].join("\n");
 }
 
+// Tareas de la web con fecha: cada una se avisa una sola vez, en la primera ejecución a partir de su día y
+// entre las 8:00 y las 22:00 de España. GitHub solo ejecuta la tarea una o dos veces al día, así que el aviso
+// puede llegar un día después. Cada mensaje acaba con la frase que hay que escribir a Claude.
+const abrir = ["1. Abre la app de Claude en el ordenador."];
+export const TAREAS = [
+  {
+    id: "aviso-legal",
+    desde: Date.UTC(2026, 11, 17, 7),
+    texto: [
+      "Tarea pendiente: el aviso legal de la web (10 minutos).",
+      "",
+      "Como la web gana dinero con los enlaces de Quipu y con el servidor MCP, la ley (LSSI) obliga a poner el nombre del titular, su NIF y un correo de contacto.",
+      "",
+      ...abrir,
+      "2. Ten a mano tu nombre completo, tu NIF y el correo que quieras mostrar.",
+      "3. Escribe a Claude exactamente esto:",
+      "",
+      "vamos con el aviso legal",
+    ],
+  },
+  {
+    id: "indexacion-guias",
+    desde: Date.UTC(2026, 11, 18, 7),
+    texto: [
+      "Toca comprobar si Google ya ha indexado las guías del 130 y el 303 y las plantillas de factura (5 minutos).",
+      "",
+      ...abrir,
+      "2. En el navegador de la app, entra en search.google.com/search-console con tu cuenta de Google.",
+      "3. Escribe a Claude exactamente esto:",
+      "",
+      "ya he entrado en Search Console",
+    ],
+  },
+  {
+    id: "instagram",
+    desde: Date.UTC(2026, 11, 20, 7),
+    texto: [
+      "Tarea pendiente: preparar Instagram antes de enero, que es cuando más se buscan el 130, el 303 y la cuota.",
+      "",
+      "1. Crea la cuenta de Instagram desde el móvil, si aún no la tienes.",
+      "2. Abre la app de Claude en el ordenador.",
+      "3. Escribe a Claude exactamente esto:",
+      "",
+      "vamos con Instagram",
+      "",
+      "Claude prepara la foto de perfil, la biografía, la lista de cuentas que seguir y las primeras publicaciones.",
+    ],
+  },
+  {
+    id: "revision-diciembre",
+    desde: Date.UTC(2026, 11, 30, 7),
+    texto: [
+      "Toca la revisión de final de mes de la web (10 minutos).",
+      "",
+      ...abrir,
+      "2. En el navegador de la app, entra en Search Console, en el panel de Quipu (quipu.getrewardful.com), en MCPize y en GoatCounter.",
+      "3. Escribe a Claude exactamente esto:",
+      "",
+      "revisa los números de la web",
+    ],
+  },
+  {
+    id: "mejoras-web",
+    desde: Date.UTC(2027, 0, 8, 7),
+    texto: [
+      "Tareas pendientes de la web: cabeceras de seguridad, la caja de Quipu en más páginas y publicar el servidor MCP en el registro oficial.",
+      "",
+      ...abrir,
+      "2. Escribe a Claude exactamente esto:",
+      "",
+      "vamos con las mejoras de la web",
+    ],
+  },
+  {
+    id: "guias-1t-2027",
+    desde: Date.UTC(2027, 1, 2, 7),
+    texto: [
+      "Ya ha pasado el plazo del cuarto trimestre: toca pasar las guías del 130 y el 303 al primer trimestre de 2027 y empezar con la renta.",
+      "",
+      ...abrir,
+      "2. Escribe a Claude exactamente esto:",
+      "",
+      "actualiza las guías al primer trimestre",
+    ],
+  },
+];
+const HORAS_TAREAS = { desdeHoraUtc: 7, hastaHoraUtc: 21 };
+
+export function tareasPendientes(estado, ahora = Date.now(), tareas = TAREAS) {
+  const hora = new Date(ahora).getUTCHours();
+  if (hora < HORAS_TAREAS.desdeHoraUtc || hora >= HORAS_TAREAS.hastaHoraUtc) return [];
+  const avisadas = new Set(estado.tareasAvisadas ?? []);
+  return tareas.filter((tarea) => ahora >= tarea.desde && !avisadas.has(tarea.id));
+}
+
+export function crearAvisoTarea(tarea) {
+  return tarea.texto.join("\n");
+}
+
 // Dominio calculadorasautonomos.es: vence el 25-11-2027 y la renovación automática está desactivada, así que
 // Webempresa no avisará. Se avisa en cuatro fechas, de 8:00 a 22:00 de España. Si GitHub se retrasa y han
 // pasado varias, solo se manda la última, una vez.
@@ -553,6 +652,12 @@ async function principal() {
       if (simular) console.log(`--- Aviso simulado ---\n${mensaje}`);
       else await enviarTelegram(mensaje, tokenBot, chatId);
       estado.revisionWebAvisada = true;
+    }
+    for (const tarea of tareasPendientes(estado)) {
+      const mensaje = crearAvisoTarea(tarea);
+      if (simular) console.log(`--- Aviso simulado ---\n${mensaje}`);
+      else await enviarTelegram(mensaje, tokenBot, chatId);
+      estado.tareasAvisadas = [...(estado.tareasAvisadas ?? []), tarea.id];
     }
     const avisoDominio = avisoDominioPendiente(estado);
     if (avisoDominio !== null) {
