@@ -238,6 +238,7 @@
   "decretoBoeAvisado": "BOE-A-2026-24701",
   "revisionWebAvisada": true,
   "tareasAvisadas": [
-    "aviso-legal"
+    "aviso-legal",
+    "indexacion-guias"
   ]
 }
